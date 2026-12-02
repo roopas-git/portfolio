@@ -698,6 +698,14 @@
         color: var(--lavender-ink);
     }
 
+    .btn-instagram .play-store-icon {
+        color: var(--lavender-ink);
+    }
+
+    .btn-instagram:hover .play-store-icon {
+        color: var(--ink-on-pastel);
+    }
+
     .achievement {
         display: flex;
         flex-direction: column;
