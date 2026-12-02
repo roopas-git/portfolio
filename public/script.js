@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Close menu on resize to desktop dimensions
     window.addEventListener('resize', () => {
-        if (window.innerWidth > 768) {
+        if (window.innerWidth > 960) {
             toggleMenu(false);
         }
     });

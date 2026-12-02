@@ -53,29 +53,44 @@
         /* Default to dark mode but allow override */
         color-scheme: dark light;
         
-        /* Design Tokens - Colors */
-        --android-green: oklch(0.79 0.17 142);
-        --kotlin-purple: oklch(0.53 0.24 286);
-        --kotlin-orange: oklch(0.68 0.21 48);
-        
+        /* Pastel palette: soft mint, lavender and peach.
+           "-soft" = tinted surface, "-fill" = pastel fill, "-ink" = readable text on light/dark */
+        --mint-fill: light-dark(oklch(0.89 0.07 165), oklch(0.82 0.08 165));
+        --mint-soft: light-dark(oklch(0.96 0.03 165), oklch(0.30 0.035 165));
+        --mint-ink: light-dark(oklch(0.47 0.08 165), oklch(0.86 0.07 165));
+
+        --lavender-fill: light-dark(oklch(0.88 0.06 295), oklch(0.80 0.07 295));
+        --lavender-soft: light-dark(oklch(0.96 0.025 295), oklch(0.30 0.04 295));
+        --lavender-ink: light-dark(oklch(0.50 0.11 295), oklch(0.84 0.07 295));
+
+        --peach-fill: light-dark(oklch(0.90 0.06 55), oklch(0.82 0.07 55));
+        --peach-soft: light-dark(oklch(0.96 0.03 55), oklch(0.31 0.04 55));
+        --peach-ink: light-dark(oklch(0.54 0.11 45), oklch(0.86 0.07 55));
+
+        /* Legacy names kept so existing rules pick up the pastel inks */
+        --android-green: var(--mint-ink);
+        --kotlin-purple: var(--lavender-ink);
+        --kotlin-orange: var(--peach-ink);
+
         /* Theme Adaptive Tokens (light-dark() feature) */
-        --bg-primary: light-dark(oklch(0.97 0.01 240), oklch(0.12 0.02 244));
-        --bg-secondary: light-dark(oklch(1.0 0.0 0), oklch(0.15 0.02 244));
-        --bg-tertiary: light-dark(oklch(0.94 0.01 240), oklch(0.18 0.03 244));
-        
-        --text-primary: light-dark(oklch(0.2 0.02 240), oklch(0.96 0.01 240));
-        --text-secondary: light-dark(oklch(0.4 0.02 240), oklch(0.74 0.02 244));
-        --text-muted: light-dark(oklch(0.6 0.02 240), oklch(0.5 0.02 244));
-        
-        --border-color: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.06));
-        --glass-bg: light-dark(rgba(255, 255, 255, 0.75), rgba(18, 24, 38, 0.75));
-        --glass-border: light-dark(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.04));
-        --shadow-color: light-dark(rgba(31, 41, 55, 0.04), rgba(0, 0, 0, 0.25));
-        
-        --accent: var(--android-green);
-        --accent-gradient: linear-gradient(135deg in oklch, var(--android-green), var(--kotlin-purple));
-        --accent-glow: light-dark(rgba(61, 220, 132, 0.15), rgba(61, 220, 132, 0.3));
-        --accent-text: light-dark(oklch(0.45 0.15 142), oklch(0.79 0.17 142));
+        --bg-primary: light-dark(oklch(0.985 0.008 95), oklch(0.21 0.015 285));
+        --bg-secondary: light-dark(oklch(1 0 0), oklch(0.25 0.018 285));
+        --bg-tertiary: light-dark(oklch(0.965 0.012 290), oklch(0.29 0.02 285));
+
+        --text-primary: light-dark(oklch(0.28 0.02 285), oklch(0.95 0.008 285));
+        --text-secondary: light-dark(oklch(0.45 0.02 285), oklch(0.78 0.015 285));
+        --text-muted: light-dark(oklch(0.6 0.015 285), oklch(0.6 0.015 285));
+
+        --border-color: light-dark(oklch(0.92 0.012 290), oklch(0.33 0.02 285));
+        --glass-bg: light-dark(oklch(0.985 0.008 95 / 0.88), oklch(0.21 0.015 285 / 0.88));
+        --glass-border: var(--border-color);
+        --shadow-color: light-dark(oklch(0.5 0.04 290 / 0.06), oklch(0 0 0 / 0.25));
+
+        --ink-on-pastel: oklch(0.27 0.02 285);
+        --accent: var(--mint-fill);
+        --accent-gradient: var(--mint-ink);
+        --accent-glow: var(--mint-soft);
+        --accent-text: var(--mint-ink);
         
         /* Fonts */
         --font-headings: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -122,7 +137,7 @@
         top: -100px;
         left: 20px;
         background: var(--accent);
-        color: oklch(0.12 0.02 244);
+        color: var(--ink-on-pastel);
         padding: 10px 20px;
         border-radius: 8px;
         font-weight: 600;
@@ -156,7 +171,6 @@
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
         border-bottom: 1px solid var(--glass-border);
-        box-shadow: 0 4px 30px var(--shadow-color);
         transition: padding 0.3s ease;
     }
 
@@ -255,7 +269,7 @@
     }
 
     /* Mobile specific menus using CSS :has() - only below the hamburger breakpoint */
-    @media (max-width: 768px) {
+    @media (max-width: 960px) {
         body:has(.menu-toggle[aria-expanded="true"]) {
             overflow: hidden;
         }
@@ -302,8 +316,8 @@
         color: var(--text-primary);
     }
 
-    /* Media query for screens under 768px (Mobile navbar hamburger toggle) */
-    @media (max-width: 768px) {
+    /* Media query for screens under 960px (Mobile navbar hamburger toggle) */
+    @media (max-width: 960px) {
         .main-nav {
             position: fixed;
             top: 60px;
@@ -407,7 +421,7 @@
         border: 1px solid var(--border-color);
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 960px) {
         .menu-toggle {
             display: flex;
         }
@@ -454,15 +468,13 @@
 
     .btn-primary {
         background: var(--accent);
-        color: oklch(0.12 0.02 244);
+        color: var(--ink-on-pastel);
         border: none;
-        box-shadow: 0 4px 14px var(--accent-glow);
     }
 
     .btn-primary:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 20px var(--accent-glow);
-        background: oklch(0.85 0.15 142);
+        background: light-dark(oklch(0.85 0.08 165), oklch(0.86 0.07 165));
     }
 
     .btn-secondary {
@@ -581,19 +593,20 @@
         align-items: center;
         gap: 0.75rem;
         padding: 0.75rem 1.5rem;
-        background: oklch(0.12 0.02 244);
-        color: oklch(0.96 0.01 240);
+        background: var(--lavender-soft);
+        color: var(--text-primary);
         border-radius: 12px;
         font-weight: 600;
         font-size: 0.95rem;
         transition: background-color 0.3s ease, transform 0.2s ease;
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        border: 1px solid var(--border-color);
         width: 100%;
         justify-content: center;
     }
 
     .btn-download:hover {
-        background-color: oklch(0.2 0.02 244);
+        background-color: var(--lavender-fill);
+        color: var(--ink-on-pastel);
         transform: translateY(-1px);
     }
 
@@ -616,8 +629,8 @@
         letter-spacing: 0.5px;
         text-transform: uppercase;
         color: var(--kotlin-orange);
-        background: color-mix(in oklch, var(--kotlin-orange) 14%, transparent);
-        border: 1px solid color-mix(in oklch, var(--kotlin-orange) 35%, transparent);
+        background: var(--peach-soft);
+        border: 1px solid var(--peach-fill);
         border-radius: 999px;
     }
 
@@ -639,7 +652,7 @@
     }
 
     .btn-download.is-disabled:hover {
-        background-color: oklch(0.12 0.02 244);
+        background-color: var(--lavender-soft);
         transform: none;
     }
 
@@ -649,6 +662,63 @@
 
     @media (prefers-reduced-motion: reduce) {
         .status-dot { animation: none; }
+    }
+
+    /* Beyond Tech: interest cards */
+    .beyond-section {
+        background: var(--bg-secondary);
+    }
+
+    .beyond-section .project-card {
+        background: var(--bg-primary);
+    }
+
+    .interest-icon {
+        width: 60px;
+        height: 60px;
+        flex-shrink: 0;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--border-color);
+    }
+
+    .interest-icon svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .interest-icon.is-peach {
+        background: var(--peach-soft);
+        color: var(--peach-ink);
+    }
+
+    .interest-icon.is-lavender {
+        background: var(--lavender-soft);
+        color: var(--lavender-ink);
+    }
+
+    .achievement {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+        padding: 0.85rem 1rem;
+        border-radius: 12px;
+        background: var(--mint-soft);
+        border: 1px solid var(--border-color);
+    }
+
+    .achievement-rank {
+        font-family: var(--font-headings);
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--mint-ink);
+    }
+
+    .achievement-event {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--text-secondary);
     }
 
     /* Container Queries for Project Cards */
@@ -680,6 +750,7 @@
     }
 
     .hero-bg-gradients {
+        display: none;
         position: absolute;
         inset: 0;
         pointer-events: none;
@@ -750,10 +821,7 @@
     }
 
     .text-gradient {
-        background: var(--accent-gradient);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
+        color: var(--lavender-ink);
     }
 
     .text-highlight {
@@ -797,10 +865,8 @@
         position: absolute;
         inset: -1px;
         border-radius: 50%;
-        background: var(--accent-gradient);
+        background: linear-gradient(135deg in oklch, var(--mint-fill), var(--lavender-fill), var(--peach-fill));
         z-index: -1;
-        animation: spin 8s linear infinite;
-        opacity: 0.7;
     }
 
     .avatar-img {
