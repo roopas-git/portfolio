@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14302a"/>
+      <stop offset="1" stop-color="#1b2540"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3ddc84"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="26" fill="url(#bg)"/>
+  <!-- open book -->
+  <path d="M60 40 C50 33 36 32 24 35 V86 C36 83 50 84 60 91 Z" fill="#e6eaf2"/>
+  <path d="M60 40 C70 33 84 32 96 35 V86 C84 83 70 84 60 91 Z" fill="#cdd5e4"/>
+  <path d="M60 40 V91" stroke="url(#acc)" stroke-width="4" stroke-linecap="round"/>
+  <!-- code brackets on the pages -->
+  <path d="M42 52 L35 60 L42 68" fill="none" stroke="#3ddc84" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M78 52 L85 60 L78 68" fill="none" stroke="#8b5cf6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- graduation sparkle -->
+  <path d="M60 14 l3.5 8 L72 25.5 l-8.5 3.5 L60 37 l-3.5-8 L48 25.5 l8.5-3.5 Z" fill="#3ddc84"/>
+</svg>
